@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const inter = localFont({ src: "./inter-latin.woff2", weight: "100 900", variable: "--font-sans" });
 
 export const metadata: Metadata = {
     title: "Backplane | Cybersecurity & Managed Services",
@@ -21,19 +21,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="dark">
-            <body className={`${inter.className} ${inter.variable} bg-black text-white min-h-screen flex flex-col`}>
+            <body className={`${inter.className} ${inter.variable} bg-[#101117] text-white min-h-screen flex flex-col`}>
                 <MobileOptimizations />
                 <Navbar />
                 <main className="flex-grow relative">
-                    {/* Global Background Elements */}
-                    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-                        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-indigo-500/10 blur-[120px] rounded-full mix-blend-screen"></div>
-                        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-blue-500/10 blur-[120px] rounded-full mix-blend-screen"></div>
-                    </div>
-
-                    <div className="relative z-10">
-                        {children}
-                    </div>
+                    {children}
                 </main>
                 <Footer />
             </body>
