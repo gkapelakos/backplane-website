@@ -1,16 +1,17 @@
-import Link from "next/link";
+import { Intro, Paper, Chapter, Route } from "@/components/Editorial";
 import { ServiceList } from "@/components/ServiceList";
 
-export default function ServicesPage() {
-    return (
-        <div className="directory">
-            <div className="wrap">
-                <div className="directory-title">
-                    <h1>Services</h1>
-                    <Link href="/client-onboarding">Client onboarding</Link>
-                </div>
-                <ServiceList/>
-            </div>
-        </div>
-    );
+export const metadata = { title: "Services", description: "Explore Backplane’s cybersecurity, infrastructure and managed IT services." };
+
+export default function Page() {
+    return <>
+        <Intro section="Expertise" title="Services" lead="Bring us a specific project or hand over the daily work of running and protecting your systems." variant={6}/>
+        <Paper>
+            <ServiceList/>
+            <Chapter title="Getting started">
+                <Route href="/pricing">Compare monthly plans</Route>
+                <Route href="/client-onboarding">Plan the handover</Route>
+            </Chapter>
+        </Paper>
+    </>;
 }
