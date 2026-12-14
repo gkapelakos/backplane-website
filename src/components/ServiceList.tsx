@@ -1,30 +1,43 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-
-const services = [
-    ["soc-monitoring", "Security monitoring", "We monitor alerts around the clock, investigate suspicious activity and flag incidents for your team."],
-    ["managed-services", "Managed IT", "We handle updates, backups and day-to-day support for your staff and systems."],
-    ["cloud", "Cloud infrastructure", "We plan migrations, move workloads and manage your cloud environment."],
-    ["incident-response", "Incident response", "We help contain breaches, restore affected systems and document what happened."],
-    ["penetration-testing", "Penetration testing", "We test your applications and networks, then prioritize fixes by risk."],
-    ["infrastructure", "IT infrastructure", "We design and maintain servers, storage and virtual environments."],
-    ["network", "Networking", "We connect offices and remote teams and troubleshoot network issues."],
-    ["security", "Security services", "We review access controls, configure firewalls and protect employee devices."],
-    ["data", "Data management", "We organize storage, schedule backups and test recovery procedures."],
-    ["management", "IT management", "We help plan IT budgets, manage vendors and schedule hardware replacements."],
-];
+import { services } from "@/lib/services";
+import { Intro, Paper, Chapter, Route } from "./Editorial";
 
 export function ServiceList({ limit }: { limit?: number }) {
     return <ol>
-        {services.slice(0, limit).map(([slug, name, description], index) => (
+        {services.slice(0, limit).map(({ slug, name, lead }, index) => (
             <li key={slug}>
                 <Link className="service-row" href={`/services/${slug}`}>
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     <strong>{name}</strong>
-                    <p>{description}</p>
+                    <p>{lead}</p>
                     <ArrowUpRight />
                 </Link>
             </li>
         ))}
     </ol>;
+}
+
+export function ServicePage({ slug }: { slug: string }) {
+    const index = services.findIndex(s => s.slug === slug);
+    const service = services[index];
+    const related = services.find(s => s.slug === service.related)!;
+    return <>
+        <Intro section="Services" title={service.name} lead={service.lead} variant={index + 1}>
+            {slug === "incident-response" ?
+                <a className="primary-link" href="tel:+302106969420">Call +30 210 6969 420</a> :
+                <Link className="primary-link" href="/contact">Discuss a project <ArrowUpRight size={18}/></Link>}
+        </Intro>
+        <Paper>
+            <Chapter title={service.question}><p>{service.example}</p></Chapter>
+            <Chapter title="How we work"><ol>{service.work.map(item => <li key={item}>{item}</li>)}</ol></Chapter>
+            <Chapter title="What you receive"><p>{service.output}</p>
+                <Route href="/client-onboarding">Prepare for onboarding</Route>
+            </Chapter>
+            <Chapter title="Related services">
+                <Route href={`/services/${related.slug}`}>{related.name}</Route>
+                <Route href="/services">All services</Route>
+            </Chapter>
+        </Paper>
+    </>;
 }

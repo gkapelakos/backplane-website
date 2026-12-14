@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = localFont({ src: "./inter-latin.woff2", weight: "100 900", variable: "--font-sans" });
 
 export const metadata: Metadata = {
-    title: "Backplane | Cybersecurity & Managed Services",
-    description: "Trusted Greek cybersecurity business providing managed services, cloud solutions, and infrastructure.",
+    title: { default: "Backplane | Cybersecurity and cloud infrastructure", template: "%s | Backplane" },
+    description: "Cybersecurity, managed IT and cloud infrastructure from Athens, Greece. Explore services and practical guidance for deploying AI.",
 };
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -21,10 +21,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="dark">
-            <body className={`${inter.className} ${inter.variable} bg-[#101117] text-white min-h-screen flex flex-col`}>
+            <body className={`${inter.className} ${inter.variable} bg-[#060911] text-white min-h-screen flex flex-col`}>
                 <MobileOptimizations />
+                <a className="skip" href="#main">Skip to content</a>
                 <Navbar />
-                <main className="flex-grow relative">
+                <main id="main" className="flex-grow relative">
                     {children}
                 </main>
                 <Footer />

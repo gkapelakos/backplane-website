@@ -4,32 +4,25 @@ import * as React from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 
+import { services } from "@/lib/services";
+
 const navItems = [
     {
         title: "Services",
         items: [
             { title: "Overview", href: "/services" },
-            { title: "Penetration Testing", href: "/services/penetration-testing" },
-            { title: "SOC Monitoring", href: "/services/soc-monitoring" },
-            { title: "Incident Response", href: "/services/incident-response" },
-            { title: "Cloud Infrastructure", href: "/services/cloud" },
-            { title: "IT Infrastructure", href: "/services/infrastructure" },
-            { title: "Network Solutions", href: "/services/network" },
-            { title: "Security Services", href: "/services/security" },
-            { title: "Data Management", href: "/services/data" },
-            { title: "IT Management", href: "/services/management" },
-            { title: "Managed Services", href: "/services/managed-services" },
+            ...services.map(({ name, slug }) => ({ title: name, href: `/services/${slug}` })),
             { title: "Client Onboarding", href: "/client-onboarding" },
         ]
     },
     {
         title: "Resources",
         items: [
-            { title: "Blog", href: "/blog" },
-            { title: "Case Studies", href: "/case-studies" },
-            { title: "Portfolio", href: "/portfolio" },
-            { title: "Cybersecurity Resources", href: "/resources" },
-            { title: "Tools & Downloads", href: "/tools" },
+            { title: "Engineering notes", href: "/blog" },
+            { title: "Case studies", href: "/case-studies" },
+            { title: "Architecture portfolio", href: "/portfolio" },
+            { title: "Resource library", href: "/resources" },
+            { title: "Planning tools", href: "/tools" },
             { title: "Documentation", href: "/docs" },
             { title: "Knowledge Base", href: "/knowledge-base" },
             { title: "FAQ", href: "/faq" },
@@ -77,7 +70,7 @@ export function Navbar() {
         }}>
             <div className="wrap">
                 <Link href="/" onClick={close} className="brand">
-                    <svg width="32" height="32" viewBox="0 0 32 32" fill="#aea1ff" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="#548cff" aria-hidden="true">
                         <path d="M0 9 16 1l16 8-16 8zM0 16l5-2.5L16 19l11-5.5 5 2.5-16 8zM0 23l5-2.5L16 26l11-5.5 5 2.5-16 8z"/>
                     </svg>
                     backplane.
@@ -96,6 +89,7 @@ export function Navbar() {
                             </div>}
                         </div>
                     ))}
+                    <Link href="/ai" onClick={close}>AI guide</Link>
                     <Link href="/pricing" onClick={close}>Pricing</Link>
                 </div>
                 <Link href="/contact" className="contact-link" onClick={close}>Contact us <ArrowRight size={16} /></Link>
